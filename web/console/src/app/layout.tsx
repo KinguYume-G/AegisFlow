@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { BrandMark } from "@/components/brand-mark";
+import { ConsoleNavigation } from "@/components/console-navigation";
 import { loadConsoleEnvironment, publicConsoleContext } from "@/lib/environment";
 
 import "./globals.css";
@@ -34,14 +35,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
               <BrandMark />
               <span><b>AegisFlow</b><small>Agent control plane</small></span>
             </Link>
-            <nav aria-label="Primary navigation" className="primary-nav">
-              <Link href="/"><span aria-hidden="true">◫</span> Overview</Link>
-              {(!isLocal || isDeveloper) && (
-                <Link href="/runs/new"><span aria-hidden="true">＋</span> New Run</Link>
-              )}
-              <a href="#governance"><span aria-hidden="true">◇</span> Governance</a>
-              <a href="#evidence"><span aria-hidden="true">◇</span> Evidence</a>
-            </nav>
+            <ConsoleNavigation canCreate={!isLocal || isDeveloper} />
             <div className="sidebar-foot">
               <p className="eyebrow">Identity boundary</p>
               <div className="actor-chip">
